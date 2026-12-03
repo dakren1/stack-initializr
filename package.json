@@ -1,0 +1,22 @@
+{
+  "name": "stack-initializr-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "compile-schema": "node scripts/compile-schema.mjs",
+    "predev": "npm run compile-schema",
+    "dev": "astro dev",
+    "prebuild": "npm run compile-schema",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/svelte": "^9.1.6",
+    "ajv": "^8.20.0",
+    "astro": "^7.4.14",
+    "fflate": "^0.8.3",
+    "mustache": "^4.2.0",
+    "svelte": "^5.60.1"
+  }
+}

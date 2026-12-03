@@ -9,8 +9,8 @@ const MAX_COMMENT_LENGTH = 120;
 const IGNORE_MARK = "guidelines-ignore";
 
 const SKIP_DIRS = new Set([".git", "node_modules", "dist", ".astro", "__pycache__", ".venv", "target", "build"]);
-// The checker and its tests hold Spanish words on purpose.
-const SKIP_PATHS = ["tools/check-guidelines.mjs", "tools/test/"];
+// The checker and its tests hold Spanish words on purpose; core/ is checked by its own CI.
+const SKIP_PATHS = ["tools/check-guidelines.mjs", "tools/test/", "core/"];
 
 const SLASH_COMMENTS = new Set([
   ".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx", ".svelte", ".astro",

@@ -1,0 +1,59 @@
+---
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}/favicon.svg`} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: light dark;
+    --bg: #f7f7f8;
+    --surface: #ffffff;
+    --border: #dcdde3;
+    --text: #1d1f24;
+    --muted: #5d6170;
+    --accent: #2f6fde;
+    --on-accent: #ffffff;
+    --error-bg: #fdeeee;
+    --error-border: #f0b4b4;
+    --ok-bg: #eaf7ee;
+    --ok-border: #a9dbb7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15171c;
+      --surface: #1d2027;
+      --border: #333744;
+      --text: #e8e9ed;
+      --muted: #a2a6b4;
+      --accent: #5b8ff0;
+      --on-accent: #0d1220;
+      --error-bg: #3a1f22;
+      --error-border: #7a3a40;
+      --ok-bg: #1b3324;
+      --ok-border: #2f6b44;
+    }
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+  }
+  a {
+    color: var(--accent);
+  }
+</style>
