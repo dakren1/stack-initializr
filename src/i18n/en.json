@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "title": "stack-initializr: describe your backend, get a ready project",
+    "description": "Describe your backend to any AI, paste the JSON it returns and download a ready-to-run project."
+  },
+  "hero": {
+    "title": "Describe your backend to any AI. Download a project that runs.",
+    "lead": "Copy the prompt, ask your own AI for the JSON spec, paste it back and get a ZIP with models, migrations, CRUD endpoints, tests and Docker. Everything runs in your browser: nothing is uploaded."
+  },
+  "generator": {
+    "step1Title": "Describe your project and copy the prompt",
+    "step1Hint": "Write what your backend does: its main entities, their fields and how they relate. You can also leave this empty and describe it in your AI chat.",
+    "descriptionLabel": "Project description",
+    "descriptionPlaceholder": "A library API. Books have a title, an ISBN and a publish date. Members borrow books through loans with a due date.",
+    "copy": "Copy prompt",
+    "copied": "Copied",
+    "copyManually": "Press Ctrl+C or Cmd+C to copy",
+    "pasteHint": "Paste it into ChatGPT, Claude, Gemini or any AI you use.",
+    "promptNote": "",
+    "showPrompt": "Show the prompt",
+    "step2Title": "Paste the JSON your AI returned",
+    "specLabel": "JSON spec",
+    "loadExample": "Load an example...",
+    "noDatabase": "no database",
+    "fixIssues": "Fix these and paste again, or send them back to your AI:",
+    "valid": "Valid spec.",
+    "filesReady": "{count} files ready.",
+    "step3Title": "Download your project",
+    "project": "Project",
+    "framework": "Framework",
+    "database": "Database",
+    "modules": "Modules",
+    "entities": "Entities",
+    "noneDatabase": "none",
+    "noneList": "none",
+    "download": "Download {file}",
+    "filesInZip": "Files in the ZIP",
+    "downloadHint": "The download appears here once the JSON is valid."
+  },
+  "about": {
+    "title": "What you get today",
+    "items": [
+      "<strong>FastAPI</strong> with SQLAlchemy 2, Pydantic v2 and uv.",
+      "SQLite, PostgreSQL or MySQL, with Alembic migrations.",
+      "A model, schemas, repository, service and router for each entity, with many-to-one relations.",
+      "Optional pytest tests, Dockerfile with docker-compose, and CORS."
+    ],
+    "note": "More frameworks are on the way. Authentication and MongoDB are not supported yet."
+  },
+  "footer": "Open source: <a href=\"{web}\">website</a> and <a href=\"{core}\">templates and engine</a>, under the MIT License. <strong>The code you generate is yours</strong>, with no attribution required."
+}

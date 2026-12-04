@@ -1,11 +1,15 @@
 <script>
-  import { buildPrompt, examples, generateFromText, zipProject } from "../lib/core.js";
+  import { buildPrompt, describeIssue, examples, generateFromText, zipProject } from "../lib/core.js";
+  import { fill } from "../lib/i18n.js";
+
+  // text: the "generator" section of a dictionary in src/i18n/; issueMessages: its "issues" section.
+  let { text, issueMessages } = $props();
 
   const VALIDATE_DELAY_MS = 250;
 
   let description = $state("");
   let specText = $state("");
-  let copyLabel = $state("Copy prompt");
+  let copyLabel = $state(text.copy);
   let promptOpen = $state(false);
   let promptElement;
   let result = $state({ status: "empty" });
@@ -15,14 +19,14 @@
   async function copyPrompt() {
     try {
       await navigator.clipboard.writeText(prompt);
-      copyLabel = "Copied";
+      copyLabel = text.copied;
     } catch {
       // Clipboard can be blocked; show and select the prompt so the person can copy it by hand.
-      copyLabel = "Press Ctrl+C or Cmd+C to copy";
+      copyLabel = text.copyManually;
       promptOpen = true;
       setTimeout(() => window.getSelection().selectAllChildren(promptElement));
     }
-    setTimeout(() => (copyLabel = "Copy prompt"), 2500);
+    setTimeout(() => (copyLabel = text.copy), 2500);
   }
 
   // Run counter: a slow older run must not overwrite a newer result.
@@ -74,47 +78,47 @@
     if (result.status !== "valid") return null;
     const { spec } = result;
     return [
-      ["Project", spec.name],
-      ["Framework", spec.framework],
-      ["Database", spec.database ?? "none"],
-      ["Modules", spec.modules?.length ? spec.modules.join(", ") : "none"],
-      ["Entities", spec.entities?.length ? spec.entities.map((e) => e.name).join(", ") : "none"],
+      [text.project, spec.name],
+      [text.framework, spec.framework],
+      [text.database, spec.database ?? text.noneDatabase],
+      [text.modules, spec.modules?.length ? spec.modules.join(", ") : text.noneList],
+      [text.entities, spec.entities?.length ? spec.entities.map((e) => e.name).join(", ") : text.noneList],
     ];
   });
 </script>
 
 <ol class="steps">
   <li class="step">
-    <h2><span class="num">1</span> Describe your project and copy the prompt</h2>
-    <p class="hint">
-      Write what your backend does: its main entities, their fields and how they relate. You can also leave this empty
-      and describe it in your AI chat.
-    </p>
-    <label class="visually-hidden" for="description">Project description</label>
+    <h2><span class="num">1</span> {text.step1Title}</h2>
+    <p class="hint">{text.step1Hint}</p>
+    <label class="visually-hidden" for="description">{text.descriptionLabel}</label>
     <textarea
       id="description"
       rows="4"
       bind:value={description}
-      placeholder="A library API. Books have a title, an ISBN and a publish date. Members borrow books through loans with a due date."
+      placeholder={text.descriptionPlaceholder}
     ></textarea>
     <div class="row">
       <button class="primary" onclick={copyPrompt}>{copyLabel}</button>
-      <span class="muted">Paste it into ChatGPT, Claude, Gemini or any AI you use.</span>
+      <span class="muted">{text.pasteHint}</span>
     </div>
+    {#if text.promptNote}
+      <p class="note">{text.promptNote}</p>
+    {/if}
     <details bind:open={promptOpen}>
-      <summary>Show the prompt</summary>
+      <summary>{text.showPrompt}</summary>
       <pre class="prompt" bind:this={promptElement}>{prompt}</pre>
     </details>
   </li>
 
   <li class="step">
-    <h2><span class="num">2</span> Paste the JSON your AI returned</h2>
+    <h2><span class="num">2</span> {text.step2Title}</h2>
     <div class="row between">
-      <label for="spec">JSON spec</label>
-      <select aria-label="Load an example" onchange={loadExample}>
-        <option value="">Load an example...</option>
+      <label for="spec">{text.specLabel}</label>
+      <select aria-label={text.loadExample} onchange={loadExample}>
+        <option value="">{text.loadExample}</option>
         {#each examples as example (example.id)}
-          <option value={example.id}>{example.spec.name} ({example.spec.database ?? "no database"})</option>
+          <option value={example.id}>{example.spec.name} ({example.spec.database ?? text.noDatabase})</option>
         {/each}
       </select>
     </div>
@@ -131,24 +135,24 @@
     <div class="status" aria-live="polite">
       {#if result.status === "invalid"}
         <div class="box error">
-          <strong>Fix these and paste again, or send them back to your AI:</strong>
+          <strong>{text.fixIssues}</strong>
           <ul>
             {#each result.issues as issue, index (index)}
               <li>
                 {#if issue.path}<code class="path">{issue.path}</code>{/if}
-                {issue.message}
+                {describeIssue(issue, issueMessages)}
               </li>
             {/each}
           </ul>
         </div>
       {:else if result.status === "valid"}
-        <div class="box ok"><strong>Valid spec.</strong> {result.files.length} files ready.</div>
+        <div class="box ok"><strong>{text.valid}</strong> {fill(text.filesReady, { count: result.files.length })}</div>
       {/if}
     </div>
   </li>
 
   <li class="step">
-    <h2><span class="num">3</span> Download your project</h2>
+    <h2><span class="num">3</span> {text.step3Title}</h2>
     {#if summary}
       <dl class="summary">
         {#each summary as [label, value] (label)}
@@ -156,9 +160,9 @@
           <dd>{value}</dd>
         {/each}
       </dl>
-      <button class="primary" onclick={download}>Download {result.spec.name}.zip</button>
+      <button class="primary" onclick={download}>{fill(text.download, { file: `${result.spec.name}.zip` })}</button>
       <details>
-        <summary>Files in the ZIP</summary>
+        <summary>{text.filesInZip}</summary>
         <ul class="files">
           {#each result.files as file (file.path)}
             <li><code>{file.path}</code></li>
@@ -166,7 +170,7 @@
         </ul>
       </details>
     {:else}
-      <p class="muted">The download appears here once the JSON is valid.</p>
+      <p class="muted">{text.downloadHint}</p>
     {/if}
   </li>
 </ol>
@@ -210,6 +214,14 @@
   }
   .hint {
     margin: 0 0 0.75rem;
+  }
+  .note {
+    font-size: 0.92rem;
+    margin: 0;
+    padding: 0.6rem 0.8rem;
+    border-left: 3px solid var(--accent);
+    background: var(--bg);
+    border-radius: 4px;
   }
   textarea,
   select {

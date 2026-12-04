@@ -9,7 +9,8 @@
     "dev": "astro dev",
     "prebuild": "npm run compile-schema",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "test": "node --test \"test/*.test.js\""
   },
   "dependencies": {
     "@astrojs/svelte": "^9.1.6",

@@ -1,0 +1,78 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Generator from "./Generator.svelte";
+import { dictionary, fill } from "../lib/i18n.js";
+
+const CORE_REPO = "https://github.com/dakren1/stack-initializr-core";
+const WEB_REPO = "https://github.com/dakren1/stack-initializr";
+
+const { lang } = Astro.props;
+const text = dictionary(lang);
+---
+
+<Layout lang={lang} title={text.meta.title} description={text.meta.description}>
+  <main>
+    <header>
+      <p class="brand">stack-initializr</p>
+      <h1>{text.hero.title}</h1>
+      <p class="lead">{text.hero.lead}</p>
+    </header>
+
+    <Generator client:load text={text.generator} issueMessages={text.issues} />
+
+    <section class="about">
+      <h2>{text.about.title}</h2>
+      <ul>
+        {text.about.items.map((item) => <li set:html={item} />)}
+      </ul>
+      <p class="muted">{text.about.note}</p>
+    </section>
+  </main>
+
+  <footer>
+    <p set:html={fill(text.footer, { web: WEB_REPO, core: CORE_REPO })} />
+  </footer>
+</Layout>
+
+<style>
+  main,
+  footer {
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+  header {
+    padding: 1.5rem 0 2rem;
+  }
+  .brand {
+    font-weight: 700;
+    color: var(--accent);
+    margin: 0 0 0.5rem;
+  }
+  h1 {
+    font-size: clamp(1.6rem, 4vw, 2.3rem);
+    line-height: 1.2;
+    margin: 0 0 1rem;
+  }
+  .lead {
+    font-size: 1.05rem;
+    color: var(--muted);
+    margin: 0;
+  }
+  .about {
+    padding: 2rem 0;
+  }
+  .about h2 {
+    font-size: 1.1rem;
+  }
+  .muted {
+    color: var(--muted);
+  }
+  footer {
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+    padding-bottom: 2rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+</style>

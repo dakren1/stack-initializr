@@ -1,17 +1,24 @@
 ---
-const { title, description } = Astro.props;
+import { LANGUAGES, homePath, languageNames } from "../lib/i18n.js";
+
+const { lang, title, description } = Astro.props;
+const others = LANGUAGES.filter((other) => other !== lang);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}/favicon.svg`} />
+    {LANGUAGES.map((other) => <link rel="alternate" hreflang={other} href={new URL(homePath(other), Astro.site)} />)}
     <title>{title}</title>
   </head>
   <body>
+    <nav class="languages">
+      {others.map((other) => <a href={homePath(other)} hreflang={other} lang={other}>{languageNames[other]}</a>)}
+    </nav>
     <slot />
   </body>
 </html>
@@ -55,5 +62,12 @@ const { title, description } = Astro.props;
   }
   a {
     color: var(--accent);
+  }
+  .languages {
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 1rem 1.25rem 0;
+    text-align: right;
+    font-size: 0.9rem;
   }
 </style>

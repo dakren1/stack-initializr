@@ -7,6 +7,7 @@ These rules apply to all code in this repository. The templates and the code the
 - Write all identifiers in English: variables, functions, classes, files and folders.
 - Write all code comments in English.
 - Write tests in English: test names, descriptions, assertion messages and fixtures.
+- Text that visitors read lives in `src/i18n/`, one JSON file per language. Those files are the only place for other languages, and the checker skips them. Code refers to the text by key.
 
 ## Comments
 

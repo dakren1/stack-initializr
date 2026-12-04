@@ -1,5 +1,6 @@
 // Bundles the core repo (schema, prompt, templates) so the browser needs no server.
 import { generate, unsupportedIssues } from "../../core/engine/src/generate.js";
+import { formatMessage } from "../../core/engine/src/issues.js";
 import { parseSpecText } from "../../core/engine/src/parse.js";
 import { buildPrompt as renderPrompt } from "../../core/engine/src/prompt.js";
 import { createZip } from "../../core/engine/src/zip.js";
@@ -42,7 +43,7 @@ export function buildPrompt(description) {
   return renderPrompt(promptTemplate, { schema, example, configs: frameworkConfigs, description });
 }
 
-// Returns { spec, files } or throws SyntaxError / SpecError / Error.
+// Returns { spec, files } or throws SpecError / Error.
 export async function generateFromText(text) {
   const spec = parseSpecText(text);
   const files = await generate(spec, { validate, loadFramework });
@@ -51,4 +52,9 @@ export async function generateFromText(text) {
 
 export function zipProject(spec, files) {
   return createZip(files, spec.name);
+}
+
+// catalog: translated issue texts by code; missing codes fall back to English.
+export function describeIssue(issue, catalog) {
+  return issue.code ? formatMessage(issue.code, issue.params, catalog) : issue.message;
 }

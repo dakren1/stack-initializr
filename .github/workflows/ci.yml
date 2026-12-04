@@ -25,7 +25,11 @@ jobs:
       - name: Checker tests
         run: node --test "tools/test/*.test.js"
 
+      - name: Install
+        run: npm ci
+
+      - name: Tests
+        run: npm test
+
       - name: Build
-        run: |
-          npm ci
-          npm run build
+        run: npm run build
