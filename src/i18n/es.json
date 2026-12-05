@@ -40,10 +40,10 @@
   "about": {
     "title": "Qué obtienes hoy",
     "items": [
-      "<strong>FastAPI</strong> con SQLAlchemy 2, Pydantic v2 y uv.",
-      "SQLite, PostgreSQL o MySQL, con migraciones de Alembic.",
-      "Un modelo, esquemas, repositorio, servicio y router por entidad, con relaciones muchos a uno.",
-      "Tests con pytest, Dockerfile con docker-compose y CORS, opcionales."
+      "<strong>FastAPI</strong> con SQLAlchemy 2, Pydantic v2 y uv; <strong>NestJS</strong> 11 con Prisma y TypeScript; o <strong>Laravel</strong> 13 con Eloquent y PHP 8.4.",
+      "SQLite, PostgreSQL o MySQL, con migraciones incluidas.",
+      "Modelo, validación, repositorio, servicio y rutas por entidad, con relaciones muchos a uno. Los tres frameworks exponen la misma API REST.",
+      "Tests opcionales (pytest, Jest o PHPUnit), Dockerfile con docker-compose y CORS."
     ],
     "note": "Pronto habrá más frameworks. La autenticación y MongoDB todavía no están disponibles."
   },
